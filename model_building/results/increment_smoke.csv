@@ -1,0 +1,2 @@
+endpoint,n,rho_base,rho_full,delta,p_perm,rho_full_perfold_mean,rho_full_perfold_sd,rho_full_fold_centered,pooled_vs_perfold_gap
+HIC,242,0.6492,0.6933,0.0441,0.0196,0.6907,0.0875,0.6899,0.0026

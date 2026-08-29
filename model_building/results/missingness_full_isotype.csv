@@ -1,0 +1,6 @@
+endpoint,n_present,n_missing,missing_rate,missing_vs_features_auc
+HIC,242,2,0.008,
+AC-SINS_pH7.4,242,2,0.008,
+PR_CHO,197,47,0.193,0.665
+Titer,239,5,0.02,
+Tm2,193,51,0.209,0.438

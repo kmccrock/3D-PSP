@@ -1,0 +1,40 @@
+# Pipeline configuration — edit paths before building or mount at runtime
+# All paths are relative to the working directory inside the container (/data)
+
+pipeline:
+  # Input
+  input_pdb_dir: "input_pdbs"          # folder of raw Fv PDB files (H + L chains)
+
+  # Intermediate (created automatically)
+  anarci_dir: "work/01_anarci"          # IMGT-annotated PDBs
+  aligned_dir: "work/02_aligned"        # Bio3D-aligned PDBs
+  surfmap_main_dir: "work/03_surfmap"   # SURFMAP output (6 properties)
+  sap_pdb_dir: "work/04_sap_pdbs"      # SAP-annotated PDBs (B-factor = SAP)
+  surfmap_sap_dir: "work/04_surfmap_sap" # SURFMAP output for SAP channel
+
+  # Outputs
+  output_dir: "output"                  # final NPZ files land here
+
+  # Feature extraction
+  feature_npz: "output/protein_features.npz"
+
+anarci:
+  chains: ["H", "L"]
+  scheme: "imgt"
+  overwrite: true
+
+surfmap:
+  # Properties to map in the main run (bfactor = CDR region score from ANARCI)
+  properties: ["kyte_doolittle", "wimley_white", "stickiness",
+               "circular_variance", "electrostatics", "bfactor"]
+
+image_manipulation:
+  expose_threshold: 0.55   # circular_variance ≤ this = "exposed"
+  pos_charge_threshold: 1.0
+  neg_charge_threshold: -1.0
+  cdr_threshold: 0.1
+  cdr3_threshold: 0.6
+
+feature_extraction:
+  Ng: 16
+  threshold_sd: 1.0

@@ -1,0 +1,122 @@
+# 3D-PSP 3D-surface FROZEN feature set: 97 features (of 106 computed).
+# Source: features_3d.npz (extract_features_3d.py). Modeling uses exactly this list.
+# Spatial features at PATCH scale (K_COLOC=300, ~4 residues), NOT the sub-residue k=7 graph:
+#   - single-channel Moran's I (k=7 saturates ~ceiling with no cross-antibody spread);
+#   - cross-channel co-localization = bivariate Moran's I + neighbourhood-aware sign-aware enrichment
+#     (superseded per-particle Pearson 2026-08-09: point metric missed charged-patch-ADJACENT-to-greasy-patch).
+# totarea = TAP-PSH-style TOTAL supra-threshold patch area (all patches, not just largest). Computed for the
+#   5 chemical channels x 2 regions; only the 4 hydrophobic ones where total decorrelates from bigarea are kept.
+# NGTDM texture DROPPED (near-zero variance across structures at every scale + arbitrary binning).
+# enr_* undefined corners encode 1.0 (chance/neutral), not 0.0.
+# Computed but EXCLUDED from modeling (9): wFv_elec_mean, cdr_elec_mean (== p95/p05);
+#   cdrx_VH_elec_x_KD_enr_posHi__cand (26% neutral-spike on the small VH region — VH bimoran is the kept form);
+#   6 redundant totarea (|r|>=0.9 w/ bigarea): {wFv,cdr}_elec_{pos,neg}_totarea, cdr_KD_totarea, cdr_SAP_totarea.
+
+# WHOLE-Fv within-channel
+wFv_elec_p95
+wFv_elec_p05
+wFv_elec_pos_npatch
+wFv_elec_pos_bigarea
+wFv_elec_pos_bigmean
+wFv_elec_neg_npatch
+wFv_elec_neg_bigarea
+wFv_elec_neg_bigmean
+wFv_KD_mean
+wFv_KD_p95
+wFv_KD_npatch
+wFv_KD_bigarea
+wFv_KD_bigmean
+wFv_KD_totarea
+wFv_stick_mean
+wFv_stick_p95
+wFv_stick_npatch
+wFv_stick_bigarea
+wFv_stick_bigmean
+wFv_stick_totarea
+wFv_SAP_mean
+wFv_SAP_p95
+wFv_SAP_npatch
+wFv_SAP_bigarea
+wFv_SAP_bigmean
+wFv_SAP_totarea
+wFv_CV_mean
+wFv_CV_p05
+wFv_CV_npatch
+wFv_CV_bigarea
+wFv_CV_bigmean
+wFv_elec_moran
+wFv_KD_moran
+wFv_stick_moran
+wFv_SAP_moran
+wFv_CV_moran
+wFv_elec_dipole_angdist
+wFv_elec_pos_disp__cand
+wFv_elec_neg_disp__cand
+wFv_KD_disp__cand
+wFv_stick_disp__cand
+wFv_SAP_disp__cand
+wFv_CV_disp__cand
+
+# WHOLE-Fv cross-channel
+xch_elec_x_KD_bimoran
+xch_elec_x_KD_enr_posHi
+xch_elec_x_KD_enr_negHi
+xch_elec_x_SAP_bimoran
+xch_elec_x_SAP_enr_posHi
+xch_elec_x_SAP_enr_negHi
+xch_elec_x_stick_bimoran
+xch_elec_x_stick_enr_posHi
+xch_elec_x_stick_enr_negHi
+xch_CV_x_KD_bimoran
+xch_CV_x_KD_enr_protHi
+xch_CV_x_stick_bimoran
+xch_CV_x_stick_enr_protHi
+xch_CV_x_elec_bimoran
+xch_CV_x_elec_enr_protPos
+xch_CV_x_elec_enr_protNeg
+
+# WHOLE-Fv proximity (Tier-C)
+prox_posElec_KD__cand
+prox_posElec_stick__cand
+prox_posElec_SAP__cand
+prox_negElec_KD__cand
+prox_negElec_stick__cand
+prox_negElec_SAP__cand
+
+# CDR within-channel
+cdr_elec_p95
+cdr_elec_p05
+cdr_elec_pos_npatch
+cdr_elec_pos_bigarea
+cdr_elec_pos_bigmean
+cdr_elec_neg_npatch
+cdr_elec_neg_bigarea
+cdr_elec_neg_bigmean
+cdr_KD_mean
+cdr_KD_p95
+cdr_KD_npatch
+cdr_KD_bigarea
+cdr_KD_bigmean
+cdr_stick_mean
+cdr_stick_p95
+cdr_stick_npatch
+cdr_stick_bigarea
+cdr_stick_bigmean
+cdr_stick_totarea
+cdr_SAP_mean
+cdr_SAP_p95
+cdr_SAP_npatch
+cdr_SAP_bigarea
+cdr_SAP_bigmean
+cdr_CV_mean
+
+# CDR cross-channel
+cdrx_elec_x_KD_bimoran
+cdrx_elec_x_KD_enr_posHi
+cdrx_elec_x_stick_bimoran
+cdrx_elec_x_stick_enr_posHi
+cdrx_elec_x_SAP_bimoran
+cdrx_elec_x_SAP_enr_posHi
+
+# VH-CDR cross-channel (exploratory — Chen 2024 heavy-chain-dominant polyreactivity)
+cdrx_VH_elec_x_KD_bimoran__cand

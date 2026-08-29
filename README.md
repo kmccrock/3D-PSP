@@ -1,0 +1,79 @@
+# 3D-PSP — Antibody surface-property descriptors for developability
+
+A focused, hypothesis-driven analysis testing whether **frame-invariant 3D surface-property
+descriptors** of the antibody Fv add predictive value for developability **beyond** MOE structural
+descriptors and AbLang2 sequence embeddings.
+
+**Data attribution.** The underlying antibody data are the Ginkgo Datapoints GDPa1 dataset
+(<https://huggingface.co/datasets/ginkgo-datapoints/GDPa1>) and the GDPa3 held-out set, used under their
+terms. The dataset itself is not redistributed here; the descriptors computed from it are adapted
+material under CC BY-NC 4.0. See [DATA_LICENSE.md](DATA_LICENSE.md).
+
+## Hypothesis
+Descriptors of Fv **surface-property distribution and co-localization** — especially *where*
+charge, hydrophobicity, stickiness, and aggregation propensity co-occur on the surface — carry
+developability-relevant information beyond MOE structural descriptors and AbLang2 sequence embeddings.
+
+## The feature set
+- **97 frozen 3D surface-graph descriptors.** Frame-invariant (each descriptor is a function only of
+  geodesic angular distances between surface particles and of the channel values at those particles, so
+  it is unchanged by molecular orientation), leakage-free per structure (no statistic is computed across
+  antibodies), and de-correlated on the training set (effective dimensionality ≈ 19).
+- The frozen list is `feature_generation/frozen_feature_list_3d.txt`; the feature matrix is
+  `generated_output/full_run/features_3d.npz` (324 antibodies × 106 computed; modeling uses the frozen 97).
+- **Descriptor families:** channel level + liability-tail percentiles; surface patches (count,
+  largest-patch area fraction, total supra-threshold area); single-channel spatial autocorrelation
+  (Moran's *I* at the patch scale); a charge dipole (great-circle angle between the intensity-weighted
+  positive and negative charge centroids) and a per-channel geodesic dispersion; and **cross-channel
+  co-localization** (bivariate Moran's *I* + neighbourhood-aware enrichment) over six
+  charge × hydrophobicity property pairs.
+- The set was curated **y-blind and GDPa3-blind** (informed only by the GDPa1 training-set X correlation
+  structure). That pre-registration is the contamination guard for the increment inference.
+
+## Repository layout
+```
+3D-PSP/
+  feature_generation/   3D surface-graph extractor (extract_features_3d.py) + a reproducible SURFMAP
+                        pipeline (Docker + ANARCI / Bio3D / SURFMAP / SAP steps); frozen_feature_list_3d.txt
+  analysis/             channel redundancy, effective-dimensionality, correlation-prune, group-structure
+  generated_output/
+    full_run/           features_3d.npz (feature matrix), surface_particles_3d.npz (raw particle clouds),
+                        input/ (Fv structures), membership.csv
+  model_building/       stability-selection Lasso + block-joint permutation test (mb.py, run_modeling.py),
+                        held-out GDPa3 evaluation (gdpa3_perblock.py), permutation nulls (perm_nulls.py),
+                        results/ (metrics CSVs)
+```
+
+## Reproducing
+
+### Feature extraction
+From the consolidated SURFMAP `--keep` particle clouds:
+```
+python feature_generation/extract_features_3d.py \
+  --particles_npz generated_output/full_run/surface_particles_3d.npz \
+  --out generated_output/full_run/features_3d.npz
+```
+From raw Fv PDBs end-to-end, use the reproducible Docker pipeline (`feature_generation/run_3d.py`, built
+from `feature_generation/pipeline/Dockerfile`): ANARCI numbering → Bio3D alignment → SURFMAP (`--keep`) →
+SAP → consolidated particle clouds → features.
+
+### Modeling
+`model_building/mb.py` fits a standardized Lasso with stability selection and estimates the increment from
+adding the 3D-PSP block via a **block-joint permutation test** (the block is shuffled jointly and the Lasso
+λ is re-tuned on each shuffle), with **Holm** and **Benjamini–Hochberg** multiplicity control across the five
+endpoints. GDPa1 cross-validation is the primary evidence; the distribution-shifted GDPa3 set (n ≈ 80) is
+the out-of-distribution check. Results are written to `model_building/results/`.
+
+**Data dependency.** The assay targets (GDPa1 / GDPa3) and the MOE + AbLang2 baseline features are
+third-party (Ginkgo Datapoints GDPa benchmark) and are **not redistributed here**. `mb.py` expects them in a
+`data/` directory placed **beside** this repository:
+```
+<parent>/
+  3D-PSP/          # this repository
+  data/train/      # GDPa1_v1.2_*.csv, MOE_properties.csv, ablang2_embeddings.csv
+  data/test/       # GDPa3_in_GDPa1_format.csv, MOE_properties_test.csv, ablang2_embeddings_test.csv
+```
+
+## Endpoints
+Five developability assays: **AC-SINS** (self-association), **HIC** (hydrophobic retention), **PR-CHO**
+(polyreactivity), **Titer** (expression), **Tm2** (thermal stability).
