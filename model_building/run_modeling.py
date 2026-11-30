@@ -13,6 +13,7 @@ Default (no --full) uses fast settings for a quick check. Nothing here changes t
 """
 import argparse
 import json
+import os
 import sys
 import time
 import warnings
@@ -28,8 +29,13 @@ warnings.filterwarnings("ignore")
 
 import mb
 
-OUT = Path(__file__).resolve().parent / "results"
-OUT.mkdir(exist_ok=True)
+# Results go to results/ by default. Set RESULTS_DIR to write elsewhere, so a
+# rerun (e.g. on surfaces from the SURFMAP-patched image) cannot overwrite the
+# result files the published numbers were read from.
+OUT = Path(os.environ.get(
+    "RESULTS_DIR", str(Path(__file__).resolve().parent / "results")))
+OUT.mkdir(parents=True, exist_ok=True)
+print(f"[run_modeling] results dir: {OUT}", flush=True)
 
 
 def _settings(full):

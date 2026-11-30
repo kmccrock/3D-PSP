@@ -9,6 +9,28 @@ descriptors and AbLang2 sequence embeddings.
 terms. The dataset itself is not redistributed here; the descriptors computed from it are adapted
 material under CC BY-NC 4.0. See [DATA_LICENSE.md](DATA_LICENSE.md).
 
+## Correction (November 2026)
+
+SURFMAP 2.2.0 reads the PDB atom serial from four columns (`line[7:11]`) rather than five. The serial is
+used as a dictionary key, so a five-digit serial is truncated and collides with an earlier particle: on a
+surface with 11,000 or more particles, particles 11000..N overwrite particles 1000..(N-10000) with
+coordinates from elsewhere on the surface. 67 of the 324 Fv surfaces here exceed that size. The defect is
+present in SURFMAP v2.0.0, v2.1.0 and v2.2.0 and is unfixed upstream.
+
+The patch is applied during the image build in
+[`feature_generation/pipeline/Dockerfile`](feature_generation/pipeline/Dockerfile) and is guarded: the
+build fails if the upstream text is not exactly as expected.
+
+All 324 structures were recomputed through the patched, version-pinned image, and every analysis was
+rerun on the corrected descriptors.
+
+| | corrected | original |
+|---|---|---|
+| descriptor matrix | `generated_output/rerun_fixed/features_3d.npz` | `generated_output/full_run/features_3d.npz` |
+| modelling results | `model_building/results_corrected/` | `model_building/results/` |
+
+The original artifacts are retained for comparison. **The manuscript reports the corrected run.**
+
 ## Hypothesis
 Descriptors of Fv **surface-property distribution and co-localization** — especially *where*
 charge, hydrophobicity, stickiness, and aggregation propensity co-occur on the surface — carry
@@ -16,7 +38,7 @@ developability-relevant information beyond MOE structural descriptors and AbLang
 
 ## The feature set
 - **97 frozen 3D surface-graph descriptors.** Frame-invariant (each descriptor is a function only of
-  geodesic angular distances between surface particles and of the channel values at those particles, so
+  great-circle angular distances between surface particles and of the channel values at those particles, so
   it is unchanged by molecular orientation), leakage-free per structure (no statistic is computed across
   antibodies), and de-correlated on the training set (effective dimensionality ≈ 19).
 - The frozen list is `feature_generation/frozen_feature_list_3d.txt`; the feature matrix is
@@ -24,7 +46,7 @@ developability-relevant information beyond MOE structural descriptors and AbLang
 - **Descriptor families:** channel level + liability-tail percentiles; surface patches (count,
   largest-patch area fraction, total supra-threshold area); single-channel spatial autocorrelation
   (Moran's *I* at the patch scale); a charge dipole (great-circle angle between the intensity-weighted
-  positive and negative charge centroids) and a per-channel geodesic dispersion; and **cross-channel
+  positive and negative charge centroids) and a per-channel angular dispersion; and **cross-channel
   co-localization** (bivariate Moran's *I* + neighbourhood-aware enrichment) over six
   charge × hydrophobicity property pairs.
 - The set was curated **y-blind and GDPa3-blind** (informed only by the GDPa1 training-set X correlation

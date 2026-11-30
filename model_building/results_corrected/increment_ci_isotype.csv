@@ -1,0 +1,6 @@
+endpoint,n,delta,delta_published,reproduced,fold_lo,fold_hi,fold_sd,fold_spans_zero,cluster_lo,cluster_hi,cluster_sd,cluster_spans_zero,plain_lo,plain_hi,plain_sd,plain_spans_zero,seed_mean,seed_sd,seed_min,seed_max,n_seeds
+HIC,242,0.0215,0.0215,True,-0.0368,0.0788,0.0282,True,-0.0583,0.0846,0.0368,True,-0.0367,0.0798,0.0297,True,0.0089,0.011,-0.0022,0.0255,10
+AC-SINS_pH7.4,242,0.0445,0.0445,True,-0.0025,0.0871,0.0234,True,0.0015,0.0699,0.0168,False,-0.001,0.0914,0.0238,True,0.0513,0.0059,0.0392,0.0603,10
+PR_CHO,197,0.0453,0.0453,True,-0.0214,0.1187,0.0364,True,-0.0685,0.1512,0.055,True,-0.0256,0.1199,0.0366,True,0.0571,0.0087,0.0404,0.0699,10
+Titer,239,0.0933,0.0933,True,0.0189,0.1706,0.0395,False,0.0075,0.1329,0.0319,False,0.0183,0.1674,0.0386,False,0.0962,0.0228,0.0543,0.1221,10
+Tm2,193,0.0437,0.0437,True,-0.0904,0.1797,0.0687,True,-0.0613,0.1152,0.0451,True,-0.086,0.1764,0.067,True,0.031,0.0388,-0.0383,0.0829,10

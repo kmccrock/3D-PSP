@@ -1,0 +1,9 @@
+check,label,block,auc_mean,auc_sd,nonzero_per_fold,nonzero_per_fold_plus_iso
+classify,hc_subtype,MOE,0.6075,0.0072,,
+classify,hc_subtype,AbLang2,0.5587,0.0336,,
+classify,hc_subtype,3D-PSP,0.5523,0.0074,,
+classify,lc_subtype,MOE,0.9976,0.0015,,
+classify,lc_subtype,AbLang2,0.9987,0.0011,,
+classify,lc_subtype,3D-PSP,0.984,0.0053,,
+tm2_model_size,baseline,MOE+AbLang2,,,"[2, 18, 0, 0, 20]","[3, 21, 20, 16, 22]"
+tm2_model_size,full,MOE+AbLang2+3D,,,"[8, 32, 17, 5, 26]","[10, 34, 24, 12, 29]"

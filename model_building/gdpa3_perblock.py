@@ -1,6 +1,7 @@
 """GDPa3 held-out per-feature-set performance (train once on all GDPa1, predict GDPa3).
 Split-independent (no folds). Writes results/descriptive_gdpa3.csv, and a paired-bootstrap CI for the
 HIC 3D-PSP-alone vs MOE-alone difference (the out-of-distribution transfer finding). Run in pyfeats_cf."""
+import os
 import warnings
 from pathlib import Path
 import numpy as np
@@ -8,7 +9,8 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 import mb  # noqa: E402  (run from model_building/)
 
-RES = Path(__file__).resolve().parent / "results"
+RES = Path(os.environ.get("RESULTS_DIR", str(Path(__file__).resolve().parent / "results")))
+RES.mkdir(parents=True, exist_ok=True)
 SETS = ["MOE", "AbLang2", "3D-PSP", "MOE+AbLang2", "MOE+3D", "AbLang2+3D", "MOE+AbLang2+3D"]
 EP = ["HIC", "AC-SINS_pH7.4", "PR_CHO", "Titer", "Tm2"]
 mkw = dict(kind="cv", cv=5, n_alphas=50, seed=0)

@@ -12,6 +12,7 @@ Join key across all sources = `antibody_name` (matches features_3d.npz ids). Fol
 Nested/leakage-safe: StandardScaler + lambda selection fit on training rows only, per fold. Heavy loops
 (permutations, subsamples) run in parallel via joblib; models are specified by a picklable dict `model_kw`.
 """
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -60,7 +61,13 @@ def _numeric(df, drop):
 
 def load_data(fold_col=FOLD_COL):
     frozen = _frozen_3d()
-    f = np.load(D3 / "generated_output" / "full_run" / "features_3d.npz", allow_pickle=True)
+    # The descriptor matrix defaults to the published one. Set FEATURES_3D to an
+    # absolute path to model a different matrix (e.g. the rerun on surfaces from
+    # the SURFMAP-patched image) without disturbing the published file.
+    feat_path = os.environ.get(
+        "FEATURES_3D", str(D3 / "generated_output" / "full_run" / "features_3d.npz"))
+    print(f"[mb] descriptor matrix: {feat_path}", flush=True)
+    f = np.load(feat_path, allow_pickle=True)
     X3all = pd.DataFrame(f["X"], columns=[str(c) for c in f["feature_names"]],
                          index=[str(x) for x in f["ids"]])[frozen]
     moe_tr = _numeric(pd.read_csv(TRAIN / "MOE_properties.csv").set_index("antibody_name"), ["antibody_id", "mseq"])
