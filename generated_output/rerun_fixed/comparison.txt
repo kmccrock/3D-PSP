@@ -1,0 +1,38 @@
+
+=== structures ===
+compared              : 324 (244 GDPa1, 80 GDPa3)
+changed by the patch  : 324 (244 GDPa1, 80 GDPa3)
+
+=== mechanism check (>= 11,000 particles should be the affected set) ===
+predicted affected    : 67
+predicted and changed : 67
+changed but not pred. : 257
+predicted but unchanged: 0
+
+=== descriptors ===
+descriptors that moved: 106 of 106
+
+largest relative change per descriptor (top 15):
+  xch_CV_x_KD_bimoran                changed in 324 structures, max rel 39.188, max abs 0.02287
+  cdrx_elec_x_KD_bimoran             changed in 324 structures, max rel 26.601, max abs 0.05026
+  wFv_elec_p05                       changed in 324 structures, max rel 22.500, max abs 0.19
+  xch_CV_x_stick_bimoran             changed in 324 structures, max rel 10.429, max abs 0.02347
+  xch_CV_x_elec_bimoran              changed in 324 structures, max rel 8.407, max abs 0.04169
+  cdrx_elec_x_SAP_enr_posHi          changed in  51 structures, max rel 4.928, max abs 0.5894
+  xch_elec_x_stick_bimoran           changed in 324 structures, max rel 4.214, max abs 0.03981
+  cdrx_elec_x_SAP_bimoran            changed in 324 structures, max rel 4.207, max abs 0.04966
+  cdrx_elec_x_stick_bimoran          changed in 324 structures, max rel 3.335, max abs 0.07267
+  prox_negElec_SAP__cand             changed in 324 structures, max rel 2.888, max abs 1.712
+  cdr_SAP_mean                       changed in 324 structures, max rel 2.173, max abs 0.07298
+  wFv_elec_mean                      changed in 324 structures, max rel 1.600, max abs 0.09914
+  prox_negElec_stick__cand           changed in 324 structures, max rel 1.224, max abs 1.274
+  xch_elec_x_SAP_bimoran             changed in 324 structures, max rel 1.102, max abs 0.05283
+  cdrx_VH_elec_x_KD_enr_posHi__cand  changed in  39 structures, max rel 1.000, max abs 0.3413
+
+affected descriptors by family:
+  patch area/intensity         32
+  Moran / co-localization      29
+  level (mean / percentile)    21
+  dispersion/proximity         12
+  npatch                       11
+  other                        1

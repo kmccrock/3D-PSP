@@ -46,11 +46,12 @@ developability-relevant information beyond MOE structural descriptors and AbLang
 - **Descriptor families:** channel level + liability-tail percentiles; surface patches (count,
   largest-patch area fraction, total supra-threshold area); single-channel spatial autocorrelation
   (Moran's *I* at the patch scale); a charge dipole (great-circle angle between the intensity-weighted
-  positive and negative charge centroids) and a per-channel angular dispersion; and **cross-channel
+  positive and negative charge centroids) and a per-channel spatial dispersion; and **cross-channel
   co-localization** (bivariate Moran's *I* + neighbourhood-aware enrichment) over six
   charge × hydrophobicity property pairs.
 - The set was curated **y-blind and GDPa3-blind** (informed only by the GDPa1 training-set X correlation
-  structure). That pre-registration is the contamination guard for the increment inference.
+  structure). That freeze, applied before any assay outcome was examined, is the contamination guard
+  for the increment inference.
 
 ## Repository layout
 ```

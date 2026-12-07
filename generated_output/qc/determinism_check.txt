@@ -1,0 +1,22 @@
+Determinism check of the containerized feature-generation pipeline
+image: 3dpsp-featuregen:latest (built 2026-08-09, the image used for the reported run)
+date:  2026-11-22T22:42:42Z
+method: run stages 1-4 twice on the same two input structures, compare every
+        SURFMAP --keep per-particle surface list byte for byte
+
+IDENTICAL  10976 particles  03_surfmap/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq_bfactor_partlist.out
+IDENTICAL  10976 particles  03_surfmap/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq_circular_variance_partlist.out
+IDENTICAL  10976 particles  03_surfmap/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq_electrostatics_partlist.out
+IDENTICAL  10976 particles  03_surfmap/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq_kyte_doolittle_partlist.out
+IDENTICAL  10976 particles  03_surfmap/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq_stickiness_partlist.out
+IDENTICAL  10976 particles  03_surfmap/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq_wimley_white_partlist.out
+IDENTICAL  11547 particles  03_surfmap/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq_bfactor_partlist.out
+IDENTICAL  11547 particles  03_surfmap/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq_circular_variance_partlist.out
+IDENTICAL  11547 particles  03_surfmap/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq_electrostatics_partlist.out
+IDENTICAL  11547 particles  03_surfmap/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq_kyte_doolittle_partlist.out
+IDENTICAL  11547 particles  03_surfmap/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq_stickiness_partlist.out
+IDENTICAL  11547 particles  03_surfmap/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq_wimley_white_partlist.out
+IDENTICAL  10976 particles  04_surfmap_sap/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq_sap/P907-A14-arid-pond-618a6_imgt_regions_combined_flsq_sap_bfactor_partlist.out
+IDENTICAL  11547 particles  04_surfmap_sap/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq_sap/P907-A14-asphalt-resin-c0dd5_imgt_regions_combined_flsq_sap_bfactor_partlist.out
+
+result: 14 of 14 surface lists identical

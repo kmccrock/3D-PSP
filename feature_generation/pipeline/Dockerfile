@@ -23,16 +23,23 @@ SHELL ["/bin/bash", "-c"]
 USER root
 
 # ── SURFMAP particle-numbering patch ─────────────────────────
-# Structure.py reads the PDB atom serial from line[7:11] (four columns) while
-# every other field in the same file uses the correct five-column line[6:11].
-# The serial is then used as a dict key, so a five-digit serial is truncated
-# and collides with an earlier particle: on a surface with 11,000 or more
-# particles, particles 11000..N silently overwrite particles 1000..(N-10000),
-# replacing real coordinates with coordinates from elsewhere on the surface.
-# 67 of our 324 Fv surfaces exceed 11,000 particles (28 of the 80 held-out).
-# Present in SURFMAP v2.0.0, v2.1.0 and v2.2.0; unfixed upstream.
+# SURFMAP writes each particle's serial number in a seven-character field
+# ('{0: >7}' in multival_csv_to_pdb.py), but parsePDBParticule in
+# Structure.py reads only the last four characters of it (line[7:11]) and
+# uses the result as a dict key. Once a serial passes 9,999 the leading digit
+# is discarded and particle 10000+k silently overwrites particle k, replacing
+# real coordinates with coordinates from elsewhere on the surface.
+# All 324 of our Fv surfaces exceed 10,000 particles (median 10,715; range
+# 10,095 to 12,058), so every one is affected -- by 95 to 2,058 particles
+# each, a median of 6.7% of the surface and at most 17.1%.
+# Present in SURFMAP v2.0.0, v2.1.0 and v2.2.0. Found independently by
+# another user, reported as i2bc/SURFMAP issue #32 (July 2026), and fixed by
+# SURFMAP in v2.2.1 as line[4:11]. We pin and patch 2.2.0 instead so that the
+# exact base image and the exact change are both on record; line[6:11] reads
+# the whole seven-character field for any serial below 100,000, so it is
+# identical in effect to SURFMAP's own fix on these data.
 # The grep lines make the build fail if the target text is not exactly as
-# expected, so an upstream change cannot slip through silently.
+# expected, so a change in SURFMAP cannot slip through silently.
 RUN test "$(grep -c 'numpart = line\[7:11\]' /surfmap/surfmap/tools/Structure.py)" = "1" \
     && sed -i 's/numpart = line\[7:11\]\.strip()/numpart = line[6:11].strip()/' \
         /surfmap/surfmap/tools/Structure.py \
