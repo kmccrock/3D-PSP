@@ -59,6 +59,8 @@ developability-relevant information beyond MOE structural descriptors and AbLang
   feature_generation/   3D surface-graph extractor (extract_features_3d.py) + a reproducible SURFMAP
                         pipeline (Docker + ANARCI / Bio3D / SURFMAP / SAP steps); frozen_feature_list_3d.txt
   analysis/             channel redundancy, effective-dimensionality, correlation-prune, group-structure
+    mesh_comparison/    spherical projection vs a mesh of the molecular surface: distance agreement and
+                        descriptors recomputed with geodesic neighbourhoods (Tables S11-S12)
   generated_output/
     full_run/           features_3d.npz (feature matrix), surface_particles_3d.npz (raw particle clouds),
                         input/ (Fv structures), membership.csv
