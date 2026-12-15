@@ -26,12 +26,13 @@ USER root
 # SURFMAP writes each particle's serial number in a seven-character field
 # ('{0: >7}' in multival_csv_to_pdb.py), but parsePDBParticule in
 # Structure.py reads only the last four characters of it (line[7:11]) and
-# uses the result as a dict key. Once a serial passes 9,999 the leading digit
-# is discarded and particle 10000+k silently overwrites particle k, replacing
-# real coordinates with coordinates from elsewhere on the surface.
-# All 324 of our Fv surfaces exceed 10,000 particles (median 10,715; range
-# 10,095 to 12,058), so every one is affected -- by 95 to 2,058 particles
-# each, a median of 6.7% of the surface and at most 17.1%.
+# uses the result as a dict key. The key is the stripped string, so serials
+# 10000-10999 become '0000'-'0999' and collide with nothing: the leading zero
+# keeps them distinct from '0'-'999'. Collisions begin at serial 11000, which
+# yields '1000' and overwrites particle 1000 with coordinates from elsewhere
+# on the surface. A surface is therefore affected only if it has 11,000 or
+# more particles. 67 of our 324 Fv surfaces do (overall median 10,715; range
+# 10,095 to 12,058); the other 257 are untouched.
 # Present in SURFMAP v2.0.0, v2.1.0 and v2.2.0. Found independently by
 # another user, reported as i2bc/SURFMAP issue #32 (July 2026), and fixed by
 # SURFMAP in v2.2.1 as line[4:11]. We pin and patch 2.2.0 instead so that the

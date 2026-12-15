@@ -31,7 +31,7 @@ are held fixed between the two constructions.
 | File | Contents |
 | --- | --- |
 | `scale_summary.csv` | Table S11, rows 1–4: Jaccard and rank correlation by neighbourhood scale. |
-| `region_summary.csv` | Agreement at the descriptor scale by region, including CDR-H3 and CDR-L3. |
+| `region_summary.csv` | Agreement at the descriptor scale by region, including CDR-H3 and CDR-L3 (Table S10). |
 | `whole_surface_all.csv` | Per-structure whole-surface rank correlation, 324 structures (Table S11, final row). |
 | `descriptor_agreement.csv` | Angular and geodesic descriptor values per structure and descriptor. |
 | `descriptor_agreement_by_descriptor.csv` | Per-descriptor Spearman against the published values; the input to Table S12. |
@@ -42,6 +42,13 @@ are held fixed between the two constructions.
 which is 38 MB and is not kept in the repository. `scale_summary.csv` and
 `region_summary.csv` are the medians taken from it. Regenerate the full file
 with `mesh_geodesic_compare.py` if the per-point distribution is needed.
+
+`region_summary.csv` carries two different fractions below a rank correlation of
+0.5, which are not interchangeable. `pct_source_points_below_0.5` is over the
+individual sampled source points; `pct_structures_below_0.5` is over the 324
+structures, each structure summarised by the median over its own source points
+in that region first. The Supporting Information quotes the per-structure
+figure: 18.8% of structures in CDR-H3, reported as 19%.
 
 ## Aggregation
 

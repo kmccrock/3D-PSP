@@ -1,6 +1,6 @@
-region,n_points,jaccard,angle_vs_path,pct5,pct_below_0p5
-framework,76016,0.735,0.783,0.295,14.2
-CDR1/CDR2,13022,0.798,0.871,0.426,7.9
-CDR3,8162,0.67,0.68,0.061,28.7
-CDR-H3,5335,0.648,0.641,0.055,32.5
-CDR-L3,2827,0.708,0.759,0.079,21.5
+region,n_source_points,n_structures,jaccard,angle_vs_path,pct5_of_source_points,pct_source_points_below_0.5,pct_structures_below_0.5
+framework,76016,324,0.735,0.783,0.295,14.2,0.0
+CDR1/CDR2,13022,324,0.798,0.871,0.426,7.9,0.0
+CDR3,8162,324,0.67,0.68,0.061,28.7,10.8
+CDR-H3,5335,324,0.648,0.641,0.055,32.5,18.8
+CDR-L3,2827,324,0.708,0.759,0.079,21.5,7.4

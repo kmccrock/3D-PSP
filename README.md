@@ -15,7 +15,11 @@ SURFMAP 2.2.0 reads the PDB atom serial from four columns (`line[7:11]`) rather 
 used as a dictionary key, so a five-digit serial is truncated and collides with an earlier particle: on a
 surface with 11,000 or more particles, particles 11000..N overwrite particles 1000..(N-10000) with
 coordinates from elsewhere on the surface. 67 of the 324 Fv surfaces here exceed that size. The defect is
-present in SURFMAP v2.0.0, v2.1.0 and v2.2.0 and is unfixed upstream.
+present in SURFMAP v2.0.0, v2.1.0 and v2.2.0. It was found independently by another user, reported as
+i2bc/SURFMAP issue #32, and fixed upstream in v2.2.1 (released 31 July 2026, commit `82fe277`), which reads
+the field as `line[4:11]`. We pin and patch v2.2.0 rather than moving to v2.2.1 so that the exact base image
+and the exact change are both on record. Reading the whole field instead of its last four characters is the
+same correction, so the patched v2.2.0 image and SURFMAP v2.2.1 agree on these data.
 
 The patch is applied during the image build in
 [`feature_generation/pipeline/Dockerfile`](feature_generation/pipeline/Dockerfile) and is guarded: the
